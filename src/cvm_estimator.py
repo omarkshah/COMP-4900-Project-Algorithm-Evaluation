@@ -25,7 +25,12 @@ class CVM:
 
         self.rng = random.Random(seed)
 
+        self.failed = False
+
     def process_element(self, element):
+
+        if self.failed:
+            return
 
         # Remove element if already in the set
         if element in self.sample:
@@ -40,7 +45,10 @@ class CVM:
             self.p /= 2.0
             self.sample = {e for e in self.sample if self.rng.random() < 0.5}      
 
-    def calculate_estimate(self):
+            if len(self.sample) >= self.threshold:
+                self.failed = True
 
+    def calculate_estimate(self):
+        if self.failed:
+            return None
         return len(self.sample) / self.p
-            
